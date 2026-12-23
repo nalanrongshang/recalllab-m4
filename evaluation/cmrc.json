@@ -1,0 +1,70 @@
+{
+  "dataset": {
+    "name": "cmrc",
+    "groups": 848,
+    "keys": 2381,
+    "min_keys": 1,
+    "max_keys": 4,
+    "queries": 836,
+    "covered": 836,
+    "excluded": {
+      "history_ambiguous_keys": 1,
+      "history_rows": 2383,
+      "raw_queries": 836
+    },
+    "signature": "0bb35c2291a53fef66238807290f12eb96379dc8d4ee3e5e7ce2fc212efc3398"
+  },
+  "missing": 0,
+  "missing_groups": 0,
+  "history": [
+    {
+      "history": "67849df02c356ecdda99d1cbb7af0e82b309c99bdf43c91dc979ef5a2252e840",
+      "actions": "d2d5b7ce7e168b01e15ca3bd7be7713337c0c3844248bb13ba1198a75e2ea642",
+      "prompts": [
+        778,
+        540,
+        215,
+        0
+      ],
+      "writes": [
+        288,
+        153,
+        73,
+        0
+      ]
+    },
+    {
+      "history": "c2b1b4869d0653aada8d8080b3c910cfec597d999b8125e3866682a53ea3cd1a",
+      "actions": "5d0ec3b1247f51eac18f49e4152f0c6975907b5a5e7c9f741f3c4da4395772ee",
+      "prompts": [
+        778,
+        540,
+        215,
+        0
+      ],
+      "writes": [
+        286,
+        149,
+        60,
+        0
+      ]
+    },
+    {
+      "history": "f5b4f6e7937d8d2110d3529dc232467fad9db6fef7031acc5063f434e099b311",
+      "actions": "ccb293a841a70ae2943c8827e2fde1a66f887d31dca81fbf62d929b5092eb8d1",
+      "prompts": [
+        778,
+        540,
+        215,
+        0
+      ],
+      "writes": [
+        265,
+        180,
+        67,
+        0
+      ]
+    }
+  ],
+  "digest": "1701a24a9e1efb4ec9f4c07a2347df65bbc03b80d7dca738a138bbaf0495f4f5"
+}

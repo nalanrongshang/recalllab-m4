@@ -1,0 +1,501 @@
+{
+  "python": "3.14.5",
+  "numpy": "2.5.0",
+  "ort": "1.27.0",
+  "tokenizers": "0.23.1",
+  "seed": 1823,
+  "domains": {
+    "stack": {
+      "catalog": 20,
+      "keys": 58,
+      "sample": [
+        0,
+        368,
+        737,
+        1105,
+        1474,
+        1842,
+        2211,
+        2579,
+        2948,
+        3316,
+        3685,
+        4053,
+        4422,
+        4791,
+        5159,
+        5528,
+        5896,
+        6265,
+        6633,
+        7002,
+        7370,
+        7739,
+        8107,
+        8476,
+        8844,
+        9213,
+        9582,
+        9950,
+        10319,
+        10687,
+        11056,
+        11424,
+        11793,
+        12161,
+        12530,
+        12898,
+        13267,
+        13635,
+        14004,
+        14373
+      ],
+      "methods": {
+        "equal": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 287.22,
+          "median_warm_ms": 2.43,
+          "p95_warm_ms": 3.2
+        },
+        "gate": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 4.09,
+          "median_warm_ms": 2.52,
+          "p95_warm_ms": 2.96
+        },
+        "linear": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 3.19,
+          "median_warm_ms": 2.29,
+          "p95_warm_ms": 2.78
+        },
+        "plain": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 3.54,
+          "median_warm_ms": 2.41,
+          "p95_warm_ms": 3.03
+        },
+        "guard": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 4.23,
+          "median_warm_ms": 2.36,
+          "p95_warm_ms": 2.93
+        },
+        "bm25": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 0.2,
+          "median_warm_ms": 0.07,
+          "p95_warm_ms": 0.1
+        },
+        "initial": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 2.35,
+          "median_warm_ms": 2.35,
+          "p95_warm_ms": 3.31
+        }
+      },
+      "trace": "07ed933a8f8252a91401ea3d433e301249995618e2fd9a7622eba37b5a4201a5"
+    },
+    "squad": {
+      "catalog": 2067,
+      "keys": 6111,
+      "sample": [
+        0,
+        52,
+        105,
+        157,
+        210,
+        262,
+        315,
+        367,
+        420,
+        472,
+        525,
+        577,
+        630,
+        683,
+        735,
+        788,
+        840,
+        893,
+        945,
+        998,
+        1050,
+        1103,
+        1155,
+        1208,
+        1260,
+        1313,
+        1366,
+        1418,
+        1471,
+        1523,
+        1576,
+        1628,
+        1681,
+        1733,
+        1786,
+        1838,
+        1891,
+        1943,
+        1996,
+        2049
+      ],
+      "methods": {
+        "equal": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 16551.42,
+          "median_warm_ms": 4.14,
+          "p95_warm_ms": 4.94
+        },
+        "gate": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 6.03,
+          "median_warm_ms": 4.48,
+          "p95_warm_ms": 5.36
+        },
+        "linear": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 4.65,
+          "median_warm_ms": 4.31,
+          "p95_warm_ms": 5.27
+        },
+        "plain": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 7.13,
+          "median_warm_ms": 5.79,
+          "p95_warm_ms": 6.71
+        },
+        "guard": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 6.84,
+          "median_warm_ms": 5.94,
+          "p95_warm_ms": 7.22
+        },
+        "bm25": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 0.81,
+          "median_warm_ms": 0.6,
+          "p95_warm_ms": 0.84
+        },
+        "initial": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 4.23,
+          "median_warm_ms": 4.18,
+          "p95_warm_ms": 5.31
+        }
+      },
+      "trace": "78c7a764c0e5a621f20b864504becdbad20f77e34e51dcc754b043ce74786cf3"
+    },
+    "cross": {
+      "catalog": 2605,
+      "keys": 4779,
+      "sample": [
+        0,
+        79,
+        159,
+        238,
+        318,
+        397,
+        477,
+        556,
+        636,
+        715,
+        795,
+        874,
+        954,
+        1034,
+        1113,
+        1193,
+        1272,
+        1352,
+        1431,
+        1511,
+        1590,
+        1670,
+        1749,
+        1829,
+        1908,
+        1988,
+        2068,
+        2147,
+        2227,
+        2306,
+        2386,
+        2465,
+        2545,
+        2624,
+        2704,
+        2783,
+        2863,
+        2942,
+        3022,
+        3102
+      ],
+      "methods": {
+        "equal": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 7995.9,
+          "median_warm_ms": 3.78,
+          "p95_warm_ms": 4.52
+        },
+        "gate": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 5.62,
+          "median_warm_ms": 3.94,
+          "p95_warm_ms": 5.17
+        },
+        "linear": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 4.98,
+          "median_warm_ms": 4.34,
+          "p95_warm_ms": 5.92
+        },
+        "plain": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 8.03,
+          "median_warm_ms": 5.4,
+          "p95_warm_ms": 6.04
+        },
+        "guard": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 6.44,
+          "median_warm_ms": 5.5,
+          "p95_warm_ms": 6.65
+        },
+        "bm25": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 1.93,
+          "median_warm_ms": 1.29,
+          "p95_warm_ms": 1.83
+        },
+        "initial": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 4.63,
+          "median_warm_ms": 3.9,
+          "p95_warm_ms": 4.26
+        }
+      },
+      "trace": "a8aaea3774e13c0e31d24abb3effbf0a0e4d9765127c45031f7be20fb4cbb90e"
+    },
+    "multi": {
+      "catalog": 1703,
+      "keys": 3782,
+      "sample": [
+        0,
+        122,
+        245,
+        367,
+        490,
+        613,
+        735,
+        858,
+        981,
+        1103,
+        1226,
+        1349,
+        1471,
+        1594,
+        1716,
+        1839,
+        1962,
+        2084,
+        2207,
+        2330,
+        2452,
+        2575,
+        2698,
+        2820,
+        2943,
+        3066,
+        3188,
+        3311,
+        3433,
+        3556,
+        3679,
+        3801,
+        3924,
+        4047,
+        4169,
+        4292,
+        4415,
+        4537,
+        4660,
+        4783
+      ],
+      "methods": {
+        "equal": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 12293.26,
+          "median_warm_ms": 4.29,
+          "p95_warm_ms": 5.75
+        },
+        "affine": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 6.14,
+          "median_warm_ms": 4.61,
+          "p95_warm_ms": 5.88
+        },
+        "retention": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 5.75,
+          "median_warm_ms": 4.58,
+          "p95_warm_ms": 5.93
+        },
+        "pin_affine": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 4.28,
+          "median_warm_ms": 4.55,
+          "p95_warm_ms": 6.0
+        },
+        "adaptive": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 5.84,
+          "median_warm_ms": 4.7,
+          "p95_warm_ms": 6.18
+        },
+        "bm25": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 0.92,
+          "median_warm_ms": 0.68,
+          "p95_warm_ms": 0.97
+        },
+        "initial": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 5.22,
+          "median_warm_ms": 4.52,
+          "p95_warm_ms": 5.95
+        }
+      },
+      "trace": "cda919f286f6979ef088fdbd55b2cf5c14ba4af56f6f56e1e1a91c7d0bae500f"
+    },
+    "risa": {
+      "catalog": 1066,
+      "keys": 2783,
+      "sample": [
+        0,
+        61,
+        122,
+        184,
+        245,
+        307,
+        368,
+        430,
+        491,
+        553,
+        614,
+        676,
+        737,
+        799,
+        860,
+        921,
+        983,
+        1044,
+        1106,
+        1167,
+        1229,
+        1290,
+        1352,
+        1413,
+        1475,
+        1536,
+        1598,
+        1659,
+        1720,
+        1782,
+        1843,
+        1905,
+        1966,
+        2028,
+        2089,
+        2151,
+        2212,
+        2274,
+        2335,
+        2397
+      ],
+      "methods": {
+        "equal": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 3797.95,
+          "median_warm_ms": 2.38,
+          "p95_warm_ms": 3.33
+        },
+        "affine": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 3.42,
+          "median_warm_ms": 2.55,
+          "p95_warm_ms": 3.58
+        },
+        "retention": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 3.85,
+          "median_warm_ms": 2.57,
+          "p95_warm_ms": 3.47
+        },
+        "pin_affine": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 3.8,
+          "median_warm_ms": 2.67,
+          "p95_warm_ms": 4.05
+        },
+        "adaptive": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 3.74,
+          "median_warm_ms": 2.69,
+          "p95_warm_ms": 3.9
+        },
+        "bm25": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 0.63,
+          "median_warm_ms": 0.52,
+          "p95_warm_ms": 0.87
+        },
+        "initial": {
+          "count": 40,
+          "same": 40,
+          "first_ms": 2.68,
+          "median_warm_ms": 2.33,
+          "p95_warm_ms": 3.33
+        }
+      },
+      "trace": "cd85aa7a865874d2a469f05a27a447384115a72ceba819e9d418fd57643ed4b1"
+    }
+  },
+  "count": 1400,
+  "same": 1400
+}

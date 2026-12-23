@@ -1,0 +1,120 @@
+{
+  "sources": {
+    "PROTOCOL.md": "c5aa8e6d6de5625fd82602df04c3fc175dffdf2d63325b71751d8954edbe3dfb",
+    "metrics.py": "b23f7ca9e779bd4cff1b5d9fdfb2845e80d853384c35adee4bfa44ee35187bad",
+    "score.py": "632a50aaa4611732445364b0847d9094255895b99d19deabdcbdfce77a3a3910",
+    "trained/complete.json": "b78f75bb13c5ffb2861761a863175980e88a578988b3c9447b9912eba378ca85"
+  },
+  "descriptors": {
+    "cic": {
+      "name": "cic",
+      "groups": 118,
+      "keys": 9992,
+      "min_keys": 8,
+      "max_keys": 471,
+      "queries": 1998,
+      "covered": 112,
+      "excluded": {
+        "history_ambiguous_keys": 4,
+        "history_rows": 10000,
+        "support": 1,
+        "duplicate": 1,
+        "raw_queries": 2000
+      },
+      "signature": "6d33f201014bd508c81deb1847e1f5b80ccb23099d07619b007576053b69b8d0"
+    },
+    "doc": {
+      "name": "doc",
+      "groups": 408,
+      "keys": 3281,
+      "min_keys": 1,
+      "max_keys": 16,
+      "queries": 279,
+      "covered": 224,
+      "excluded": {
+        "history_empty_or_fit": 1,
+        "history_ambiguous_keys": 16,
+        "history_rows": 3474,
+        "support": 23,
+        "no_existing_address": 359,
+        "raw_queries": 661
+      },
+      "signature": "6f65446c93f2c776c2e51aae0491562a38393ee66d00a7ba69546f97394f7f23"
+    },
+    "cmrc": {
+      "name": "cmrc",
+      "groups": 848,
+      "keys": 2381,
+      "min_keys": 1,
+      "max_keys": 4,
+      "queries": 836,
+      "covered": 836,
+      "excluded": {
+        "history_ambiguous_keys": 1,
+        "history_rows": 2383,
+        "raw_queries": 836
+      },
+      "signature": "0bb35c2291a53fef66238807290f12eb96379dc8d4ee3e5e7ce2fc212efc3398"
+    },
+    "banking": {
+      "name": "banking",
+      "groups": 77,
+      "keys": 9992,
+      "min_keys": 35,
+      "max_keys": 187,
+      "queries": 3067,
+      "covered": 77,
+      "excluded": {
+        "train": 12,
+        "duplicate": 1
+      },
+      "signature": "c375314eaa7f743a5b2e45de84cec20fff3c11990a2f4675b0cbbc91588eec59"
+    },
+    "massive": {
+      "name": "massive",
+      "groups": 60,
+      "keys": 10990,
+      "min_keys": 4,
+      "max_keys": 801,
+      "queries": 2734,
+      "covered": 59,
+      "excluded": {
+        "train": 223,
+        "duplicate": 17
+      },
+      "signature": "375b432f793ae4f0cc90ac267153cba75c5b52d49fa7f367e3398b70adcffd2e"
+    }
+  },
+  "vectors": {
+    "cic": "9f5e18b1eea3da71c6721c607169d1e2212ad09c51b975642f8f4dbe0cd85bf3",
+    "doc": "df91808821f0ddaf821a020387167f292823b1c2b2026b16bf8ee4475c062883",
+    "cmrc": "85400bfdc2257ec0bcc11785f411aeb4aa50c2f018a74c9f952950ec9e82486d",
+    "banking": "4b19a24fab82ae3ede00a2d63a8799446cb413547db40c42880a21c81a2ecd83",
+    "massive": "a4d7448d51301eaaf8bdca309eeef5125b14d257ab6ff3358c9b21f5ae7d6460"
+  },
+  "old": {
+    "banking": "9158b4a534a78f133e709a9b6f35efdccb6e1d63bcd2de0bcb18d866c89088af",
+    "massive": "2120b8bebc0314fb0477d4819206d401895ec95c661c145535b27eb7ebf64502"
+  },
+  "stages": [
+    "zero",
+    "one",
+    "four",
+    "noise"
+  ],
+  "methods": [
+    "bm25",
+    "initial",
+    "centroid",
+    "centered",
+    "nearest",
+    "word",
+    "equal",
+    "ridge",
+    "dual",
+    "plain",
+    "guard",
+    "dense_only",
+    "lex_only"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "dataset": {
+    "name": "cross",
+    "groups": 2605,
+    "keys": 33590,
+    "min_keys": 1,
+    "max_keys": 721,
+    "queries": 3103,
+    "covered": 480,
+    "excluded": {
+      "history_rows": 37225,
+      "test_rows": 3722,
+      "conflicting_history_keys": 139,
+      "in_history": 448,
+      "unknown": 165,
+      "ambiguous_test": 4,
+      "duplicate": 2
+    },
+    "signature": "ba0f7202231b4f2390d315dc6befd890e0c8df49db80a9f53dadfc03a4705e37",
+    "clusters": 500,
+    "cluster_id": "cd9697f004f1db06702755bea4e149966926523db7ad4b5a5ea0f6b3a8d491c1"
+  },
+  "history": [
+    {
+      "history": "df0977e637b669024661eefbee1baba311db9c4ea193988231e3ae89f4c1a010",
+      "actions": "3569c686e7e137464784ea8847f2e3590cce6821a3c78f92502520b7960f5223",
+      "prompts": [
+        902,
+        615,
+        517,
+        466
+      ],
+      "writes": [
+        828,
+        545,
+        433,
+        368
+      ],
+      "stages": {
+        "one": {
+          "snapshot": "8a416f09f6aff409602eff4b09929551ca27978dcdb7d5444eff157f8ebdfc3f",
+          "keys": 3433
+        },
+        "four": {
+          "snapshot": "01b49f94d97b99af808e4bb63eb8caba849b8d2e4aaa87330783cd8fc916f720",
+          "keys": 4779
+        },
+        "noise": {
+          "snapshot": "134671a46e287e5560c1024db6e0e54c9259290e14044ea29211839f339213a8",
+          "keys": 4779
+        },
+        "all": {
+          "snapshot": "df0977e637b669024661eefbee1baba311db9c4ea193988231e3ae89f4c1a010",
+          "keys": 5105
+        }
+      },
+      "owners": "5a4791c73b2370e9d8e9528ac320295f5c2bd2b0893be3162dd0f120f35745bf"
+    },
+    {
+      "history": "329de2cf816da2aa6469a7adbd505fe82e7e1c4a17edc7f4280249f30201eec9",
+      "actions": "a559a228aea57cfb636d02f5835c1227061ab39025b196633cbea5378fe265f7",
+      "prompts": [
+        902,
+        615,
+        517,
+        466
+      ],
+      "writes": [
+        845,
+        520,
+        442,
+        390
+      ],
+      "stages": {
+        "one": {
+          "snapshot": "9a93f8a2f02655d03bd77451f5b319562e78d0e2240c0f8eefe98858b533d14d",
+          "keys": 3450
+        },
+        "four": {
+          "snapshot": "a1f91c63ea150508efb1c5e00f06b7fc2cfc1728a5c7cfc7943c5e3a8af6336e",
+          "keys": 4802
+        },
+        "noise": {
+          "snapshot": "a5eaa3903cd396bb444ac2f34f6ada673e49549de3de75687546cc240abe864c",
+          "keys": 4802
+        },
+        "all": {
+          "snapshot": "329de2cf816da2aa6469a7adbd505fe82e7e1c4a17edc7f4280249f30201eec9",
+          "keys": 5105
+        }
+      },
+      "owners": "a4bc3b58263f1eba242f0f43f1edaf4d6fd1d049a2fef67868d35d15dedd751f"
+    },
+    {
+      "history": "02489830472c4790e1b5152f8a41c258c12a6e1c4757ccec12dc8a421d0d7684",
+      "actions": "c74c5e1d7ce72ae53d84bc10f470d95a268d49e402aef65c3f01702ac00c7f02",
+      "prompts": [
+        902,
+        615,
+        517,
+        466
+      ],
+      "writes": [
+        832,
+        527,
+        444,
+        378
+      ],
+      "stages": {
+        "one": {
+          "snapshot": "dcc30a5e4f2a57583c35033e6e78e5a27976149e794ca1d67a581f626fa42a65",
+          "keys": 3437
+        },
+        "four": {
+          "snapshot": "c60cf2942fa6a9446f23abb80b9cff59d1bedfe5170dc73bdb3fed280898c9b6",
+          "keys": 4786
+        },
+        "noise": {
+          "snapshot": "af6b519c8dff8fabb92b456420910fd19ec5182e4981a3113a442cdf2e15c5d9",
+          "keys": 4786
+        },
+        "all": {
+          "snapshot": "02489830472c4790e1b5152f8a41c258c12a6e1c4757ccec12dc8a421d0d7684",
+          "keys": 5105
+        }
+      },
+      "owners": "b96888400739b7f2d74ccbc4a6075836cfba107cf0f941f6a2a4114fbcd16325"
+    }
+  ],
+  "sha256": "a8aaea3774e13c0e31d24abb3effbf0a0e4d9765127c45031f7be20fb4cbb90e"
+}

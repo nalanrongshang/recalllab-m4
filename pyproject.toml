@@ -1,0 +1,15 @@
+[project]
+name = "recalllab-m4"
+version = "0.1.0a1"
+description = "A local, review-first continual memory retrieval prototype for agent systems"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = [
+  "numpy>=2.0",
+  "onnxruntime>=1.17",
+  "tokenizers>=0.19",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["studio", "selective"]

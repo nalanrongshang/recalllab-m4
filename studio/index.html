@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回想 · 本地记忆库</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/main.js"></script>
+</head>
+<body>
+<div id="workspace">
+<aside>
+  <header><svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <rect width="40" height="40" rx="12" fill="#205748"/>
+    <path d="M12 28c-5-6-2-17 7-18 13-1 16 17 4 20-6 1.6-10-6-5-10s10 3 5 5" stroke="#f7f6ee" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="12" cy="28" r="2.4" fill="#ffc571"/></svg><strong>回想</strong><span class="version">M4</span></header>
+  <div class="projects"><label for="project">当前项目</label><div class="row">
+    <select id="project"></select><button id="create" title="新建项目" aria-label="新建项目">＋</button>
+  </div></div>
+  <nav><button id="searchTab" class="on"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>找记忆</button>
+    <button id="listTab"><svg viewBox="0 0 24 24"><path d="M4 4v16M9 4v16m5-15 5 14"/></svg>记忆库<span id="total"></span></button>
+    <button id="reviewTab"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 14l4-5 4 3 5-7"/></svg>自测</button>
+  </nav>
+  <div id="stats"></div>
+  <footer><div><span class="dot"></span>仅本机运行</div><button id="stop">退出</button></footer>
+</aside>
+<main>
+  <div class="top"><div><div id="eyebrow">来源检索</div><h1 id="heading">想找回什么？</h1></div>
+  <button class="secondary" id="add">＋ 记一条</button></div>
+  <div id="demoHint" hidden>这是独立的示例空间，可随时重置。<button id="personal">转到我的项目 →</button></div>
+  <div id="searchView">
+    <form id="searchForm">
+      <textarea id="query" required maxlength="1024" rows="2" aria-label="查询" placeholder="用自己的话提问，例如：上次的周报是怎么写的？"></textarea>
+      <div class="bar"><div class="modeRow"><label for="mode">排序</label><select id="mode"></select></div>
+      <button class="primary" type="submit" id="find">找一找 <span>↵</span></button></div>
+    </form>
+    <div id="suggestions"></div>
+    <p class="muted" id="help"></p>
+    <div id="results" aria-live="polite"></div>
+  </div>
+  <div id="library" hidden>
+    <div class="row libraryTools">
+      <input type="search" placeholder="按标题、入口或来源筛选" aria-label="筛选记忆" id="filter">
+      <label for="language">编码</label><select id="language"><option value="zh">中文</option><option value="en">English</option></select>
+    </div>
+    <p class="muted">展开条目查看原件与教导。弃用后不再召回，仍可恢复。</p>
+    <div id="catalog"></div>
+    <button id="reset" hidden>重置示例</button>
+  </div>
+  <div id="review" hidden>
+    <div class="card"><h3>用确认过的问法试一试</h3>
+      <p class="muted">临时藏起一组「有用」的问法，用剩下的记忆重新查找。每条待测问法只考一次，原件始终可用，不修改资料或自动切换模式。</p>
+      <button class="primary" id="assess">开始自测</button>
+    </div>
+    <section id="score" aria-live="polite"></section>
+  </div>
+  <div id="localNote">仅查找本项目中的候选来源，不向大模型发送内容。数据保存在本机，未加密。</div>
+</main>
+</div>
+<dialog id="dialog"><form id="editor"><div class="top"><h2 id="dialogTitle"></h2>
+<button type="button" id="close" aria-label="关闭">×</button></div>
+<div id="fields"></div><div class="actions"><button type="button" id="cancel">取消</button>
+<button class="primary" type="submit" id="save">保存</button></div></form></dialog>
+<div id="message" role="status" hidden></div>
+</body>
+</html>

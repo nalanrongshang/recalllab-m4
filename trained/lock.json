@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "PROTOCOL.md": "c5aa8e6d6de5625fd82602df04c3fc175dffdf2d63325b71751d8954edbe3dfb",
+    "data.py": "39557986e7e86a59b45b2369952da00df3f2d38277f42d3bd4ba863e2538d590",
+    "encode.py": "86b0f5b1d5037bad763e675ad97d75b80710b357dd9a1f28003d9403588dde5f",
+    "history.py": "222743f174899555447601986b7b2366c6f116ffd974180a1726f8b25af5721e",
+    "network.py": "c4a62d05fda5975a8edfa3a9998f1b4136c7b7cbb87bca9a1f8e1cec8fc5bc6a",
+    "neural.py": "901a4871ca3e7fe66e876289a5fd657765f9ef10ca0ef6d412f5e5cb978418ef",
+    "observe.py": "79a9de4e916c345c5f5494fe0423e4d03d310e6211403190f2bef6d17f4d56d4",
+    "sources.py": "6254deb44c0d6ee04696d3c1a4981fadb619490b93464a6f4df9e229f7527889",
+    "telemetry.py": "d85dcb2d481a0dd9ee084f1ff4d70e539320f949f84df860aaabf0919a0c14aa",
+    "train.py": "e85dabbeb26e8bd55f734c3513363ad9ee42675ed549ef68c52a3160ef053cda",
+    "vendor/m3/archive.py": "228619d41ac4ba394419074ca5c011d825aaa296a503d30472790266f6e5c6cf",
+    "vendor/m3/recall.py": "177ffe4b9c1c3b14d44fd0d64fb6dc0f8993153b2c5d4794f615e9033e7494e7",
+    "vendor/m3/transfer/get_sets.py": "c795f1f9135751158712408789681cd2161518d2743e608421d8a2380c77f603",
+    "vendor/m3/transfer/keys.py": "8e7301246d8117c3ba67875e1a6a6c6af7e7cbb0e1ae350e2671af1d4bae3447",
+    "vendor/m3/transfer/run/lock.json": "4a01d073651cf1598bfc9e429762fe133e48d994d8882e22fb7fc3e971032fbd",
+    "vendor/m3/transfer/splits.py": "8c8fbbec0206066b04fb318648d573a74a99c03932b27747f13c39bff4e18636"
+  },
+  "train_data": "4d5fb31847aea1392e887985f08f6d01e88372e5bcdb8e3b6a7cb62717655d5d",
+  "heads": [
+    "plain",
+    "guard",
+    "dense_only",
+    "lex_only"
+  ],
+  "seeds": [
+    1823,
+    2593,
+    3329
+  ],
+  "epochs": 60,
+  "queries_per_group": 16,
+  "batch": 192
+}

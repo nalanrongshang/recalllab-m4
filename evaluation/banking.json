@@ -1,0 +1,69 @@
+{
+  "dataset": {
+    "name": "banking",
+    "groups": 77,
+    "keys": 9992,
+    "min_keys": 35,
+    "max_keys": 187,
+    "queries": 3067,
+    "covered": 77,
+    "excluded": {
+      "train": 12,
+      "duplicate": 1
+    },
+    "signature": "c375314eaa7f743a5b2e45de84cec20fff3c11990a2f4675b0cbbc91588eec59"
+  },
+  "missing": 0,
+  "missing_groups": 0,
+  "history": [
+    {
+      "history": "d37575481b5a3959d0223b65a753dd2d2abedcc71f4e89c1670384042e6ff352",
+      "actions": "c8a0dad4d3d2176a45dcadd298c56c177a61c4d463f4afcdf6f6283b9d25514c",
+      "prompts": [
+        77,
+        77,
+        77,
+        77
+      ],
+      "writes": [
+        60,
+        47,
+        45,
+        47
+      ]
+    },
+    {
+      "history": "f0506fb7635a6488f34fa723a09d99f332ffb04ed6ad00cc0743829039261eae",
+      "actions": "4efc0b2db08dbba57d84afe0a47eb65d235c20882c07b88ba96652f4f57af4a1",
+      "prompts": [
+        77,
+        77,
+        77,
+        77
+      ],
+      "writes": [
+        65,
+        51,
+        43,
+        35
+      ]
+    },
+    {
+      "history": "530a684e62efa117ff93a914c7d193cb0880653c17863214049b354ef93f7413",
+      "actions": "37023319c4ed4c5911df865ff16b59430b6db2a96cc98d6e43626b899b4a9c4c",
+      "prompts": [
+        77,
+        77,
+        77,
+        77
+      ],
+      "writes": [
+        60,
+        45,
+        54,
+        39
+      ]
+    }
+  ],
+  "digest": "1e5ebcbfa7db838f03751794af3799dde3c969df74af9d88d04d5a3a2b94a34b"
+}

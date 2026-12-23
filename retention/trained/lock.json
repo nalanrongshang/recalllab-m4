@@ -1,0 +1,32 @@
+{
+  "sources": {
+    "../adaptive/fit.py": "ab4986dc02a3506e0c139507597e0bca6828133415c9527719d3332e6781344e",
+    "../adaptive/trained/complete.json": "01de32e4cced3329aebf219b61b2d1c0e43b6e746a7ac57dfb00ee2ce6a957c8",
+    "PROTOCOL.md": "f7b2cae440817742006adc1eae619a1dbaff65f7c117a2c5041c89e49d73f19f",
+    "fit.py": "83c399418aad5fe29345403ec98defdc95ff19b0e998df22949e0086aef3da7a",
+    "reader.py": "1c465d4abb41bc9cc1521b27a946ff373d1aaff4504a6799e9977059ec4256d9"
+  },
+  "grid": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "seed": [
+    1823,
+    2593,
+    3329
+  ],
+  "rows": 44309,
+  "protected": 1189,
+  "backend": "AMD Radeon RX 6750 GRE 10GB",
+  "batch": 512,
+  "epochs": 36,
+  "observations": "8c439075ede9f8456a2878ed0944e3255ae81a8858e4210b6b7709a004d4b742",
+  "torch": "2.4.1+cpu",
+  "numpy": "2.3.5"
+}

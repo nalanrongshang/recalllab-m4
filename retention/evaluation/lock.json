@@ -1,0 +1,62 @@
+{
+  "sources": {
+    "../adaptive/evaluation/lock.json": "6feb6279b1d6783d6cb033dd045fc41b2c346e79cfa0fda3156f1a678f29b6c1",
+    "../adaptive/metrics.py": "c947f91d0d334ece6cce829e35da5d33f44ca4d577f26f26550d51d3a8e849ec",
+    "../adaptive/reader.py": "b83b8220596443db68624d6b0457c7ca17657b91a706241ccec9cd7e583812a6",
+    "../adaptive/replay.py": "b27e0a6429da9130f5aa18cfdfba88717feb4643149b6015112667e1d01b0936",
+    "../adaptive/sets.py": "7c12d7848b12fb53deacddaf4d0a5eaadae922df245ccb5f722b23ffaac48aa4",
+    "../adaptive/trained/complete.json": "01de32e4cced3329aebf219b61b2d1c0e43b6e746a7ac57dfb00ee2ce6a957c8",
+    "../selective/reader.py": "1b4253ae7c72dd886ffc45d8553da29c3101aa490e5acf3134b8f9a2e9654f9e",
+    "../selective/replay.py": "9682babacb3b8190d45f10a96e7f34ad7933cbea4270bb4bf8bf17c38aebd997",
+    "PROTOCOL.md": "f7b2cae440817742006adc1eae619a1dbaff65f7c117a2c5041c89e49d73f19f",
+    "holdout.py": "019e28c21c8c59ba6422d93b7405afcb201e5987da6340fcec7d33232dd065d3",
+    "metrics.py": "f71f9e103f1b962070a844ead6384bde65b60656b1b0ee8a36c094467625651e",
+    "replay.py": "605bda279249b5b5c3d60b40140576c48ca9b65149cc51abf406dbb6ca4d8025",
+    "selection.py": "df93f71bd2c2dba70b78e286975bb58b1ffb524b8c879c4ecf9803b8ac95a149",
+    "trained/complete.json": "986456a6e029c7e01da4bc47d38e1dba50fabb2431f47b4c5182e8c9c3775c55"
+  },
+  "weight": 8,
+  "selected": true,
+  "controls": 0.12,
+  "inputs": {
+    "multi": [
+      "bb9a425450a7efe484bdccd11f0342fe9f5f664d7e6be7f9000caef0226911f3",
+      "e7707278188544b877d79580b842161725a28aa026fff25f4f9770368359c823",
+      "867f31b896b5e366299aaf996b84030dc89f2b578fb939845afe255c5aca03a5"
+    ],
+    "risa": [
+      "829b1c1d9bb23dfe48aed76d3ab0fb441505ca97eec5e270cce30ef90720c740",
+      "f879a2ab42ab7746dcb395813ec2355710487bdb06b99354a872644607348147",
+      "aed6e9de8a3beaca2cefa78689857d10653d7296c061b30b048c68342d3d8f94"
+    ]
+  },
+  "methods": [
+    "initial",
+    "equal",
+    "bm25",
+    "fixed",
+    "fixed64",
+    "adaptive",
+    "affine",
+    "balanced",
+    "retention",
+    "pin_adaptive",
+    "pin_affine",
+    "pin_balanced",
+    "pin_retention",
+    "tail_adaptive",
+    "tail_affine",
+    "tail_balanced",
+    "tail_retention"
+  ],
+  "seeds": [
+    1823,
+    2593,
+    3329
+  ],
+  "stages": [
+    "four",
+    "noise",
+    "all"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "sources": {
+    "../metrics.py": "b23f7ca9e779bd4cff1b5d9fdfb2845e80d853384c35adee4bfa44ee35187bad",
+    "../trained/complete.json": "b78f75bb13c5ffb2861761a863175980e88a578988b3c9447b9912eba378ca85",
+    "PROTOCOL.md": "1365a4a507d095b3b5f16f3d6cb839593fd514e26fa9962bee4554cb6ffe3082",
+    "metrics.py": "ed679bbc80f4333fd1968e6077398d3794f279a1ba64250ebcff510d53762f19",
+    "public.py": "bdd85152d529cd941aa04aad79dc585e9bf07bc1bba85453b10c6f99704f8baf",
+    "reader.py": "1b4253ae7c72dd886ffc45d8553da29c3101aa490e5acf3134b8f9a2e9654f9e",
+    "replay.py": "9682babacb3b8190d45f10a96e7f34ad7933cbea4270bb4bf8bf17c38aebd997",
+    "sets.py": "068088716215b80408f66341306670bc14362e2325f2db603efe55619d804c11",
+    "trained/complete.json": "ea4d3b16690331ece447816a81eb5d6fe4dbb42df91435809ce880ae7c8524a2"
+  },
+  "descriptors": {
+    "stack": {
+      "name": "stack",
+      "groups": 20,
+      "keys": 2000,
+      "min_keys": 100,
+      "max_keys": 100,
+      "queries": 14374,
+      "covered": 20,
+      "excluded": {
+        "history_rows": 2000,
+        "test_rows": 14374,
+        "raw_total": 16407,
+        "pre_split_removed": 33
+      },
+      "signature": "055a26132aadec677b71ca4c128c58ff9a330e1b64d3f96b3f3cbfdb57c306ae",
+      "clusters": 20,
+      "cluster_id": "cc032af4de45e5107db79ef0ac2079d769804b4c98e2a3cc4be18689d9ad4370"
+    },
+    "squad": {
+      "name": "squad",
+      "groups": 2067,
+      "keys": 8477,
+      "min_keys": 1,
+      "max_keys": 26,
+      "queries": 2050,
+      "covered": 2050,
+      "excluded": {
+        "history_rows": 8514,
+        "test_rows": 2056,
+        "conflicting_history_keys": 2,
+        "in_history": 6
+      },
+      "signature": "2c9032ee00a76b279505c096330e4bb1fc3cccdd01b5121bdb22091aae5d773c",
+      "clusters": 48,
+      "cluster_id": "91286fb6d8a21e3ba05a126c6f7565589b7182759f95104d91f547f38cb1c2ed"
+    },
+    "cross": {
+      "name": "cross",
+      "groups": 2605,
+      "keys": 33590,
+      "min_keys": 1,
+      "max_keys": 721,
+      "queries": 3103,
+      "covered": 480,
+      "excluded": {
+        "history_rows": 37225,
+        "test_rows": 3722,
+        "conflicting_history_keys": 139,
+        "in_history": 448,
+        "unknown": 165,
+        "ambiguous_test": 4,
+        "duplicate": 2
+      },
+      "signature": "ba0f7202231b4f2390d315dc6befd890e0c8df49db80a9f53dadfc03a4705e37",
+      "clusters": 500,
+      "cluster_id": "cd9697f004f1db06702755bea4e149966926523db7ad4b5a5ea0f6b3a8d491c1"
+    }
+  },
+  "vectors": {
+    "stack": "6038055fd070c5e09c8c0f52bd7b887ab16dfd988c9b467863df0704c9350b49",
+    "squad": "8a047b6867b088953504e996104e15b9d78b8597025c488053d4d4b25bd41a5f",
+    "cross": "97306a9c6e2537a254093bbb331c5241608035254380e8b57adeb2f8782adc26"
+  },
+  "public": {
+    "stack.txt": "3e9d681e977c0d6d643cc903c121dc83387db3ffb7f2ca5a3e411c610e85e837",
+    "topics.txt": "fb60f6d82563fd153a01159d085863b95b9dc8bc1866a1ef6d9e764f9c758d33",
+    "squad.json": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+    "train.zip": "b81f6a0845011bb4593d21dd58e2d76af4dd5d52e300ecc68cb8dee17ccc3cf8",
+    "test.zip": "e57703894995211bba8638f130dc7df81e8992b71f3c05c10022ad23d6ca5310"
+  },
+  "seeds": [
+    1823,
+    2593,
+    3329
+  ],
+  "stages": [
+    "one",
+    "four",
+    "noise",
+    "all"
+  ],
+  "methods": [
+    "initial",
+    "equal",
+    "bm25",
+    "dense",
+    "word",
+    "gap",
+    "mix10",
+    "mix20",
+    "mix30",
+    "mix40",
+    "mix50",
+    "plain",
+    "guard",
+    "linear",
+    "scores",
+    "gate"
+  ],
+  "evidence": [
+    "linear",
+    "scores",
+    "gate",
+    "gap",
+    "new_gap",
+    "old_gap"
+  ],
+  "mix": 10
+}

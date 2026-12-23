@@ -1,0 +1,30 @@
+{
+  "files": {
+    "keys.py": "8e7301246d8117c3ba67875e1a6a6c6af7e7cbb0e1ae350e2671af1d4bae3447",
+    "splits.py": "8c8fbbec0206066b04fb318648d573a74a99c03932b27747f13c39bff4e18636",
+    "get_sets.py": "c795f1f9135751158712408789681cd2161518d2743e608421d8a2380c77f603",
+    "PROTOCOL.md": "ae162fec9cd96220aba59e36c6b7d40c73a365a7ad526e6588a207987d4016fc",
+    "train_keys.py": "bcc9f27bfc3ce93e7648e7c1a658d2701d1006b58f40821474b3bb7a070f48d4",
+    "../archive.py": "228619d41ac4ba394419074ca5c011d825aaa296a503d30472790266f6e5c6cf",
+    "../recall.py": "177ffe4b9c1c3b14d44fd0d64fb6dc0f8993153b2c5d4794f615e9033e7494e7",
+    "../fit.py": "112c2cd595fad9632bbed2c8763eefcbc631b57c14e3f49ab078f92fcabb184a",
+    "../../neural.py": "901a4871ca3e7fe66e876289a5fd657765f9ef10ca0ef6d412f5e5cb978418ef",
+    "../../telemetry.py": "d85dcb2d481a0dd9ee084f1ff4d70e539320f949f84df860aaabf0919a0c14aa"
+  },
+  "corpus": {
+    "data_full.json": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0",
+    "train.csv": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+    "test.csv": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+    "zh-CN.jsonl": "992bf0bef3d678f08c27e514739bc851163e8f40f530bfb4d5970a2c24408ace"
+  },
+  "seeds": [
+    1823,
+    2593,
+    3329
+  ],
+  "batch": 64,
+  "modes": [
+    "mean",
+    "attention"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "history": [
+    {
+      "history": "9e36fa9615b38cc116bca8914e5014a80f2cd89a9336c5f19b728bb8d4873253",
+      "actions": "97a19e51195d34e9f596a727ef8b53b1dd485c7982c7915e1f50dbe5633b7da4",
+      "prompts": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "writes": [
+        13,
+        10,
+        7,
+        8
+      ],
+      "stages": {
+        "four": {
+          "snapshot": "393526bd5b68c3309d7bcf622b1bfb6054aee840e88f80a53b8dba21fa0f7ab1",
+          "keys": 58
+        }
+      },
+      "owners": "0007e9c05b2192769bd3ace58082be04b588430139e8f6af7a11e651365ec22d"
+    },
+    {
+      "history": "94b02375dce67c39e9c9683067aab7430081168b6a62789d7790fea7efe3f002",
+      "actions": "db36ca25f036b33d51c94d35be774f22a165706397a743fcd9d5316aeaf6d9ec",
+      "prompts": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "writes": [
+        11,
+        5,
+        7,
+        7
+      ],
+      "stages": {
+        "four": {
+          "snapshot": "bd6097650c84813386ad38846a11c45bc5e8f105bce9d1c6e3c1afe9dd2a41c8",
+          "keys": 50
+        }
+      },
+      "owners": "3672fb2ddcd0e165eb8f7a3c2f4c5bd4bfd74fce42babdf2fbf0aaef5aee91cf"
+    },
+    {
+      "history": "ee7eba36cb53388f782633cc4c5d486499896efbe5805b737020194c257aa065",
+      "actions": "f900223ab3b8f3b872aa79b31b1ecf1e9bb34e135bb0b1102621246b71a262d8",
+      "prompts": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "writes": [
+        9,
+        11,
+        9,
+        7
+      ],
+      "stages": {
+        "four": {
+          "snapshot": "fc86ef6bea532580e3f82a9c8793aff3f400cfab444913d19ab16605980bc95f",
+          "keys": 56
+        }
+      },
+      "owners": "97c0772d3f40f6f3759ddbee1cc9006811f1437be9d4588407475986de150786"
+    }
+  ],
+  "dataset": {
+    "name": "stack",
+    "groups": 20,
+    "keys": 2000,
+    "min_keys": 100,
+    "max_keys": 100,
+    "queries": 14374,
+    "covered": 20,
+    "excluded": {
+      "history_rows": 2000,
+      "test_rows": 14374,
+      "raw_total": 16407,
+      "pre_split_removed": 33
+    },
+    "signature": "055a26132aadec677b71ca4c128c58ff9a330e1b64d3f96b3f3cbfdb57c306ae",
+    "clusters": 20,
+    "cluster_id": "cc032af4de45e5107db79ef0ac2079d769804b4c98e2a3cc4be18689d9ad4370"
+  },
+  "sha256": "77a1562349455c6b4835fa0a93b72dd3c500a9a58ca216e60f2f111929764c6d"
+}

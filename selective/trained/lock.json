@@ -1,0 +1,23 @@
+{
+  "sources": {
+    "../trained/lock.json": "e5317c702115de7d5891b829df4210c28b4a7d669dc0ad622e4c40f150fc2d8d",
+    "PROTOCOL.md": "1365a4a507d095b3b5f16f3d6cb839593fd514e26fa9962bee4554cb6ffe3082",
+    "fit.py": "7a5c3e00824c501b1275ebb5ae5f088d5ac00e3f9695a61750742e5ff754f532",
+    "public.py": "bdd85152d529cd941aa04aad79dc585e9bf07bc1bba85453b10c6f99704f8baf",
+    "reader.py": "1b4253ae7c72dd886ffc45d8553da29c3101aa490e5acf3134b8f9a2e9654f9e",
+    "sets.py": "068088716215b80408f66341306670bc14362e2325f2db603efe55619d804c11"
+  },
+  "cache": {
+    "fit": "4d5fb31847aea1392e887985f08f6d01e88372e5bcdb8e3b6a7cb62717655d5d",
+    "dev": "ef62008b96d932f207269824b94aba025b9aa5b639627606e53b4700d192f5d1"
+  },
+  "seeds": [
+    1823,
+    2593,
+    3329
+  ],
+  "repeats": 96,
+  "per_entry": 16,
+  "epochs": 40,
+  "batch": 2048
+}

@@ -1,0 +1,73 @@
+{
+  "dataset": {
+    "name": "doc",
+    "groups": 408,
+    "keys": 3281,
+    "min_keys": 1,
+    "max_keys": 16,
+    "queries": 279,
+    "covered": 224,
+    "excluded": {
+      "history_empty_or_fit": 1,
+      "history_ambiguous_keys": 16,
+      "history_rows": 3474,
+      "support": 23,
+      "no_existing_address": 359,
+      "raw_queries": 661
+    },
+    "signature": "6f65446c93f2c776c2e51aae0491562a38393ee66d00a7ba69546f97394f7f23"
+  },
+  "missing": 342,
+  "missing_groups": 36,
+  "history": [
+    {
+      "history": "99f864816a409ff056468f2931f2cbe2b45bb632a4958b26b57c814b3bd793be",
+      "actions": "5ceda4f5fde796b5bd640c1ea62d43388971aa53e7029ff6ac35922f296ad5b3",
+      "prompts": [
+        403,
+        402,
+        400,
+        390
+      ],
+      "writes": [
+        289,
+        239,
+        224,
+        197
+      ]
+    },
+    {
+      "history": "e3daea029df1a34574fdd3f5cca0f26b77af3dfd230b061d5e080c1bf43d8509",
+      "actions": "0faac12d7756dd8f42a872698ca58d91963871237e95bdb85f89875fc0e5060c",
+      "prompts": [
+        403,
+        402,
+        400,
+        390
+      ],
+      "writes": [
+        274,
+        247,
+        225,
+        196
+      ]
+    },
+    {
+      "history": "b117e772f4f2c05e57b052a01845a86086c95a1b9fae103aa5477276d6a11547",
+      "actions": "d6914b14a4b7fa9167152480ca0bee1626435d3013d8398b253bed8a402e9aef",
+      "prompts": [
+        403,
+        402,
+        400,
+        390
+      ],
+      "writes": [
+        281,
+        255,
+        221,
+        190
+      ]
+    }
+  ],
+  "digest": "724bfa11064b389bf3c11ed8684512454c864a1925a4353eb9f9f56bfffe7028"
+}

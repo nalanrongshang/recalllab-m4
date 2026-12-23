@@ -1,0 +1,252 @@
+{
+  "sources": {
+    "../history.py": "222743f174899555447601986b7b2366c6f116ffd974180a1726f8b25af5721e",
+    "../neural.py": "901a4871ca3e7fe66e876289a5fd657765f9ef10ca0ef6d412f5e5cb978418ef",
+    "../selective/reader.py": "1b4253ae7c72dd886ffc45d8553da29c3101aa490e5acf3134b8f9a2e9654f9e",
+    "../selective/sets.py": "068088716215b80408f66341306670bc14362e2325f2db603efe55619d804c11",
+    "../selective/trained/complete.json": "ea4d3b16690331ece447816a81eb5d6fe4dbb42df91435809ce880ae7c8524a2",
+    "../telemetry.py": "d85dcb2d481a0dd9ee084f1ff4d70e539320f949f84df860aaabf0919a0c14aa",
+    "../train.py": "e85dabbeb26e8bd55f734c3513363ad9ee42675ed549ef68c52a3160ef053cda",
+    "../trained/complete.json": "b78f75bb13c5ffb2861761a863175980e88a578988b3c9447b9912eba378ca85",
+    "PROTOCOL.md": "8b64487c3daae2abccc52b66978407bb9c2bb0664f386249234ba36732e13c4a",
+    "episodes.py": "d0fd0522ebaf1152b9b4c9787a6e252c95ed3b6441487d7815c55acdc671801a",
+    "fit.py": "ab4986dc02a3506e0c139507597e0bca6828133415c9527719d3332e6781344e",
+    "reader.py": "b83b8220596443db68624d6b0457c7ca17657b91a706241ccec9cd7e583812a6"
+  },
+  "data": {
+    "source": {
+      "sources": {
+        "PROTOCOL.md": "8b64487c3daae2abccc52b66978407bb9c2bb0664f386249234ba36732e13c4a",
+        "reader.py": "b83b8220596443db68624d6b0457c7ca17657b91a706241ccec9cd7e583812a6",
+        "episodes.py": "d0fd0522ebaf1152b9b4c9787a6e252c95ed3b6441487d7815c55acdc671801a",
+        "../selective/reader.py": "1b4253ae7c72dd886ffc45d8553da29c3101aa490e5acf3134b8f9a2e9654f9e",
+        "../selective/sets.py": "068088716215b80408f66341306670bc14362e2325f2db603efe55619d804c11",
+        "../selective/trained/complete.json": "4a37200fb059562ec4843fef7f398e761c399e9680254b3e5e31675e657d9afa",
+        "../trained/complete.json": "d48cf4cb0eb0b75243a0718eb086acf119191995107812589aa40531c312b379",
+        "../history.py": "222743f174899555447601986b7b2366c6f116ffd974180a1726f8b25af5721e"
+      },
+      "vectors": [
+        "4d5fb31847aea1392e887985f08f6d01e88372e5bcdb8e3b6a7cb62717655d5d",
+        "97306a9c6e2537a254093bbb331c5241608035254380e8b57adeb2f8782adc26"
+      ],
+      "cross_file": "b81f6a0845011bb4593d21dd58e2d76af4dd5d52e300ecc68cb8dee17ccc3cf8"
+    },
+    "sha256": "8c439075ede9f8456a2878ed0944e3255ae81a8858e4210b6b7709a004d4b742",
+    "train": [
+      {
+        "name": "cross-0",
+        "entries": 2234,
+        "queries": 3223,
+        "hits": 3067,
+        "subjects": 429,
+        "snapshot": "b4b633731c551924437243135aa2218bda165a9acaa7564c3a5d7c1bea618ba9",
+        "query_id": "909fc5416961580d1a82278edf2f30e6e46205738fa0296acc076c4fd5cd8301"
+      },
+      {
+        "name": "cross-1",
+        "entries": 2236,
+        "queries": 3209,
+        "hits": 3078,
+        "subjects": 426,
+        "snapshot": "775d926b01d726990e98155b56a92f939c47aa08bad549bc13e5b8f8f79f0101",
+        "query_id": "9dc7c621c94ca6653fdfac1a46a7a3a83c7bd948faad98351ec10154facfa04f"
+      },
+      {
+        "name": "cross-2",
+        "entries": 2232,
+        "queries": 3464,
+        "hits": 3291,
+        "subjects": 420,
+        "snapshot": "141952bf60e80238e6605edc97a1fa228dcb55f2a4bef4ccd46b13d894175d35",
+        "query_id": "104c9955c79d0e8970e1ca37e2a159514e69bed771f462fa776eeb060715e72e"
+      },
+      {
+        "name": "cross-3",
+        "entries": 2267,
+        "queries": 3183,
+        "hits": 3023,
+        "subjects": 422,
+        "snapshot": "fd2c67b3de662d25da97e18b6553fbdbe7cb46a6eaf90cf9367f70a6fb6d8b95",
+        "query_id": "fc700bc2cc1ea5d9e355b897e9e5f5f3c0a029b866e039031577105920253104"
+      },
+      {
+        "name": "cross-4",
+        "entries": 2257,
+        "queries": 2976,
+        "hits": 2830,
+        "subjects": 404,
+        "snapshot": "51364cdc899ac643b590423828efc9b17096dfd41d43dfc5aefc5e1d98473093",
+        "query_id": "b90747b7ca2688ee9eef2e2635e021c49f9b4748667f1fd865b3a05a001db127"
+      },
+      {
+        "name": "cross-5",
+        "entries": 2257,
+        "queries": 3269,
+        "hits": 3096,
+        "subjects": 428,
+        "snapshot": "a2d2fbc41097bb280fef5b25d4fe97f48b83fdb6dee16d899c935e4d79e5d210",
+        "query_id": "5c93bb9349624233924d3405cb7b3f31f00b3a2826d165d93f47f5fe2808fc8a"
+      },
+      {
+        "name": "cross-6",
+        "entries": 2253,
+        "queries": 2797,
+        "hits": 2648,
+        "subjects": 393,
+        "snapshot": "7109eb369f9fb7b48bf28b17619d403cf8d02ab4859f0355fe4f40688e1bc04f",
+        "query_id": "556913039ef669c322b9a0d21c89c1445836450c8d102e0bc3e580bc5a755b37"
+      },
+      {
+        "name": "cross-7",
+        "entries": 2222,
+        "queries": 3170,
+        "hits": 2991,
+        "subjects": 390,
+        "snapshot": "2cb081fa04e19ef8713f3dcbf4ae82e2d4f86ce774a0247a2f62300da2b01918",
+        "query_id": "1480d62dee66222df8753a9136ec09782181fba42c27ecc9be4cb271e70bf21f"
+      },
+      {
+        "name": "cross-8",
+        "entries": 2251,
+        "queries": 3140,
+        "hits": 3006,
+        "subjects": 412,
+        "snapshot": "f9ba837968d4e27b1bc89935fde5a2b71a756e61aeb05e6497276f2f06fb7809",
+        "query_id": "e72fb47b2318ba80f9ec3eb619a46174ea551c110ef46ed3a2f157ccc5b4a6da"
+      },
+      {
+        "name": "clinc-0",
+        "entries": 120,
+        "queries": 1920,
+        "hits": 1920,
+        "subjects": 120,
+        "snapshot": "c4cdfcc03ffd832eae8e25c0d7f52cad05dbff3f7ab47c0987624d6c7a6e137f",
+        "query_id": "efcfcbe292309a9aadf1c6a03ec84d76979429818aec471b9e9f601e6796d24f"
+      },
+      {
+        "name": "clinc-1",
+        "entries": 120,
+        "queries": 1920,
+        "hits": 1920,
+        "subjects": 120,
+        "snapshot": "022c63535104a7090db97f62c1626bb87f755868f353a2e25aa7d2c6cd85c8cb",
+        "query_id": "7fbed4dd9e88b305e0ae134ded0d0845769b68b9b73805a53e171f61086a4f56"
+      },
+      {
+        "name": "clinc-2",
+        "entries": 120,
+        "queries": 1920,
+        "hits": 1920,
+        "subjects": 120,
+        "snapshot": "603fd5ef192e3fc8f8a10bc5e74d8ac56aecea537707fc94589d1626262ac1c1",
+        "query_id": "a72392a5a437e9cf1896f40d42b983bb2baaf3e9b87bbadbfd4ccb854d6716ca"
+      },
+      {
+        "name": "clinc-3",
+        "entries": 120,
+        "queries": 1920,
+        "hits": 1920,
+        "subjects": 120,
+        "snapshot": "047e9096618d835fb828faf8cbedd6784c24295993a9d33b540d19d36f408061",
+        "query_id": "5f7c65286370ebfa917e30f14058b4d46051ef8291d6a028df9a50b04efefdb2"
+      },
+      {
+        "name": "clinc-4",
+        "entries": 120,
+        "queries": 1920,
+        "hits": 1920,
+        "subjects": 120,
+        "snapshot": "0685319d6c2a30d6db078c8c2642ed2fabe484cc72606ccb5484c2a61335d97f",
+        "query_id": "4cc73f67b7accf9f3cd86ac6c18808e04185c4f91481f56db8e3d2059b3c6b7b"
+      },
+      {
+        "name": "clinc-5",
+        "entries": 120,
+        "queries": 1920,
+        "hits": 1919,
+        "subjects": 120,
+        "snapshot": "924346eed7530446922b8f15faa1a99d4e3d328705159b398470148cbb693d3b",
+        "query_id": "227493b117e5f56c2462c6af8dba5860dcc758b2b9356d71732dbe3871348c22"
+      },
+      {
+        "name": "clinc-6",
+        "entries": 120,
+        "queries": 1920,
+        "hits": 1920,
+        "subjects": 120,
+        "snapshot": "dcc1f04c8594d26c509f8d34119c8ef64c93b96d76028cc0d118d8f0e8470998",
+        "query_id": "ba58c2e17bd2fff6ee5947278b10dfc7345bfece63aaca620dea5fdaa3738e4a"
+      },
+      {
+        "name": "clinc-7",
+        "entries": 120,
+        "queries": 1920,
+        "hits": 1920,
+        "subjects": 120,
+        "snapshot": "c7fe77b685623ce8d16f25823e77aab6931772288898882bb849ad9a81cd98ad",
+        "query_id": "0b15381c0811565cdd8e7d1b8930a830e4fe9d49e7c72928dd2b0eb5a3609403"
+      },
+      {
+        "name": "clinc-8",
+        "entries": 120,
+        "queries": 1920,
+        "hits": 1920,
+        "subjects": 120,
+        "snapshot": "e22f89a2dc2c92c083953a663e3746250f92603bae4d10cc10f46f7418212be3",
+        "query_id": "87dd2d0d4530cd078a2b718b6254d2ff5848ff090c50aa468fa49ad13432da12"
+      }
+    ],
+    "dev": {
+      "name": "cross-9",
+      "entries": 2424,
+      "queries": 3337,
+      "hits": 3186,
+      "subjects": 435,
+      "snapshot": "fcbb01a9f366902ac27b2165d54481180546bff856e67feb148968dfe40c60fd",
+      "query_id": "50873b1e78b187410b5a314bdbe04e2953f5ab59270fd0dc57933140d86c7f5e",
+      "control_correct": [
+        852,
+        892,
+        929,
+        981,
+        1027,
+        1054,
+        1064,
+        1067,
+        1064,
+        1065,
+        1022,
+        958
+      ],
+      "weights": [
+        0.0,
+        0.01,
+        0.02,
+        0.04,
+        0.06,
+        0.08,
+        0.1,
+        0.12,
+        0.16,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "selected": 0.12
+    }
+  },
+  "epochs": 36,
+  "batch": 512,
+  "budget": 64,
+  "seeds": [
+    1823,
+    2593,
+    3329
+  ],
+  "arms": [
+    "adaptive",
+    "blind",
+    "balanced",
+    "affine"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "dataset": {
+    "name": "cic",
+    "groups": 118,
+    "keys": 9992,
+    "min_keys": 8,
+    "max_keys": 471,
+    "queries": 1998,
+    "covered": 112,
+    "excluded": {
+      "history_ambiguous_keys": 4,
+      "history_rows": 10000,
+      "support": 1,
+      "duplicate": 1,
+      "raw_queries": 2000
+    },
+    "signature": "6d33f201014bd508c81deb1847e1f5b80ccb23099d07619b007576053b69b8d0"
+  },
+  "missing": 0,
+  "missing_groups": 0,
+  "history": [
+    {
+      "history": "8050e4cc06b22b133f4d4825063d48e358b08463836c57a5642c923120145399",
+      "actions": "5a158b7ac5480d2b6eba3379c642192a5f9cd627d97b0db079879886922cf92e",
+      "prompts": [
+        118,
+        118,
+        118,
+        118
+      ],
+      "writes": [
+        110,
+        102,
+        93,
+        95
+      ]
+    },
+    {
+      "history": "99c5cc3ba581c818bf1dc4c7baf67d556b8918425decb859672797268182fe18",
+      "actions": "c266366c2be2463e8b6fca56b8aa3b6060a55fecb4cbba453e5bd2a63190846a",
+      "prompts": [
+        118,
+        118,
+        118,
+        118
+      ],
+      "writes": [
+        111,
+        101,
+        102,
+        93
+      ]
+    },
+    {
+      "history": "d0e15df9a790f1e83bbcdbbdec83aed38101947b0f2ef79e163584d7d05cbc90",
+      "actions": "5e548a6ca65ae9587736f6d32b5656da2ffac0fded0137c3da3339b6cb4bd99d",
+      "prompts": [
+        118,
+        118,
+        118,
+        118
+      ],
+      "writes": [
+        106,
+        107,
+        102,
+        102
+      ]
+    }
+  ],
+  "digest": "ed6c44e2467c41c8c2783a94577b74867f20496c8e3f363740c44d78f4926b8d"
+}
