@@ -1,0 +1,413 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[a4paper,margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx,float,xcolor,enumitem,hyperref,caption}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=2.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\method}{RecallLab M4}
+\newcommand{\topk}{\mathrm{Top}\text{-}k}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\R}{\mathbb{R}}
+\title{面向持续智能体的可回溯外部记忆定位\\}
+\author{RecallLab Research}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+长程 Agent 面临的核心困难并不只是“上下文不够长”，而是经历、教导、规范与项目资料在时间上持续增长，却无法稳定地在需要时被定位、核对和撤销。若把所有历史内容直接塞回主体模型的上下文，记忆、规范和当前任务会混在一起；若只用向量相似度召回，又难以区分“相似但不适用”的来源，也无法保护只有一次教导的冷门经验。本文提出并实现一个边界明确的外部记忆定位原型 \method{}：主体模型负责任务理解、推理与总体调度；外部模块负责跨会话来源保存、多问法归并、语义与词项双路召回、可训练读头排序、项目隔离以及可撤销反馈。系统的输出不是事实答案，也不是自动注入的提示词，而是带有会话标题和原件位置的候选来源集合。
+
+本文首先将持续记忆形式化为“查询到来源地址”的排序问题，而不是生成答案的问题；随后从检索增强生成、记忆增强网络、小样本匹配、长程 Agent 记忆和选择性预测等研究脉络出发，说明该问题与已有工作之间的关系。本文给出条目表示、多问法聚合、语义--词项融合、轻量学习排序、保位约束和反馈状态转移的数学定义，并描述一个可在本地复核的实现。封存实验显示，在同域新会话上，轻量学习排序的首位命中率为 $34.67\%$、前四命中率为 $65.53\%$，高于语义与词项等权基线的 $27.87\%$ 和 $57.29\%$；但其对只有一个可见问法的冷门来源有明显挤压。稀疏保护网络提高了单键来源的首位命中，却没有在整体指标上超过轻量排序。由此得到的结论不是“复杂神经网络已经解决长期记忆”，而是：外部记忆系统应把来源定位、排序学习和控制边界分开，并把“整体召回收益”与“冷门来源保留”作为同时受约束的目标。本文将系统定位为可运行的研究原型，并给出可继续扩展为 Agent Harness 记忆层的接口与研究路线。
+\end{abstract}
+
+\noindent\textbf{关键词：} 持续记忆；外部记忆；Agent 架构；来源定位；多阶段检索；学习排序；可撤销反馈；项目隔离
+
+\section{引言}
+
+大模型 Agent 的工作过程通常由三类信息共同驱动：当前任务所需的局部语境、主体模型内部的通用知识与推理能力，以及由过去经历形成的外部经验入口。三者在工程上经常被混合成一个不断增长的上下文窗口。短任务中，这种做法简单有效；长程任务中，问题则从“能否容纳更多 token”转变为“哪些内容应该在何时进入思考过程”。
+
+用户在持续使用 Agent 时会产生多种不同性质的信息：某次会话中确认过的规范、一个项目的目录与入口、曾经失败后修正过的操作路径、某份周报的写作格式、一个浏览器脚本的调试经验，以及当前问题本身。这些信息不能被视为同一种记忆。规范具有约束性，经验具有可迁移性，项目资料具有作用域，历史问法则更像定位索引；把它们全部作为普通文本输入主体模型，会增加上下文干扰，也会使撤销、弃用和权限边界变得困难。
+
+本文所研究的具体问题是：给定一个当前查询 $q$，系统能否在跨会话、按项目隔离的外部记忆库中找到少量最可能相关的来源入口，并把来源标题、原件位置和当时的教导一并返回，以便主体模型或用户进一步核对？该问题有意避开两个容易混淆的目标：第一，系统不直接判断原件是否正确；第二，系统不把候选材料自动升级为系统指令。这样做的好处是可以单独测量“是否找对了去哪查”，并把生成、事实验证和行动授权留在更适合它们的模块中。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/architecture.png}
+  \caption{\method{} 的功能分工。主体模型负责思维与总体调度，外部模块负责可回溯来源的定位，控制边界负责撤销、弃用和项目作用域。}
+  \label{fig:architecture}
+\end{figure}
+
+本文的贡献可以归纳为四点：
+\begin{enumerate}
+  \item 将持续记忆的一个可验证子问题定义为“跨会话来源定位”，并把 provenance、项目隔离和可撤销性放入问题定义，而不是在检索结果之后补丁式添加。
+  \item 实现一个不依赖在线大模型的本地原型：SQLite 保存来源与反馈，语义编码和词项检索并行，读头可在固定接口上替换，所有候选都保留来源标题和原件位置。
+  \item 对比固定融合、轻量学习排序、多候选神经排序、冷门来源保护和结构保位等不同机制，观察总体命中收益与长尾来源保护之间的冲突。
+  \item 给出一组不夸大成果的工程结论：复杂网络并不自动优于轻量模型；“记忆有用”不是本研究的可辨识结论；真正需要继续研究的是记忆的写入粒度、适用范围判断、拒答机制、跨项目迁移和与主体 Agent 的控制协议。
+\end{enumerate}
+
+\section{问题定义与设计目标}
+
+\subsection{从生成答案转向定位来源}
+
+设项目空间为 $p\in\mathcal P$，查询为 $q$，外部记忆库为 $\mathcal M_p$。每个记忆条目不是一段不可分的摘要，而是一个来源地址及其可检索入口：
+\begin{equation}
+ m_i=\bigl(p_i,s_i,r_i,a_i,K_i^+,n_i,h_i,\sigma_i\bigr),
+ \label{eq:memory}
+\end{equation}
+其中 $s_i$ 是会话标题，$r_i$ 是原件位置或文件指针，$a_i$ 是原始问法，$K_i^+$ 是用户确认过的替代问法集合，$n_i$ 是可选的短教导，$h_i$ 是历史反馈，$\sigma_i$ 是可见性状态。定义该条目的问法集合为
+\begin{equation}
+ K_i=\{a_i\}\cup K_i^+.
+ \label{eq:keys}
+\end{equation}
+
+本系统的任务不是计算答案 $y$，而是学习或设计一个排序函数 $F$，返回少量候选：
+\begin{equation}
+ \pi(q,p)=\operatorname{argsort}_{i:m_i\in\mathcal M_p,\,\sigma_i=\mathrm{visible}} F(q,m_i),
+ \qquad C_k(q,p)=\pi(q,p)_{1:k}.
+ \label{eq:rank}
+\end{equation}
+若测试请求的真实来源为 $i^\star$，则首位命中与前 $k$ 位命中分别为
+\begin{equation}
+ A_1=\mathbb I[\pi_1=i^\star],\qquad A_k=\mathbb I[i^\star\in C_k].
+ \label{eq:metrics}
+\end{equation}
+这个定义明确了系统的可交付边界：它帮助 Agent “想起曾经遇到过，知道去哪查”，但不宣称自己已经知道原件内容，更不宣称原件仍然有效。
+
+\subsection{五项设计要求}
+
+持续记忆定位器要成为可用的 Agent 基础设施，至少需要满足以下要求：
+\begin{description}
+  \item[R1 来源可回溯] 每个候选必须带有会话标题和原件位置，避免把相似度分数误读为事实证明。
+  \item[R2 作用域隔离] 项目、语言和可见性状态是外部条件，不应仅靠提示词要求主体模型自行遵守。
+  \item[R3 增量学习] 用户在后续会话中确认的问法应能加入同一来源，而不必重写全部历史。
+  \item[R4 可撤销维护] 正向绑定、弃用、恢复和删除都应能改变未来召回，不把一次错误反馈永久固化。
+  \item[R5 可比较读头] 固定检索、可训练排序和结构约束应共享同一输入和评测协议，避免把不同数据处理流程的差异误认为模型能力。
+\end{description}
+
+\section{相关研究与定位}
+
+\subsection{检索增强与外部知识}
+
+检索增强生成（RAG）把外部文档检索放在生成模型之前，使模型可以使用参数之外的知识\cite{lewis2020rag}。密集段落检索（DPR）进一步使用双编码器学习查询和段落表示\cite{karpukhin2020dpr}；REALM 和 RETRO 则探索把检索纳入预训练或大规模生成过程\cite{guu2020realm,borgeaud2022retro}。这些工作证明了外部知识可以被引入模型推理，但它们通常关注“检索文档是否支持答案”，而本文关注“过去某次工作中应该去哪个来源查”。对于持续 Agent，来源的会话标题、原件地址、项目作用域和用户反馈本身就是任务的一部分，不能被普通文档段落的相似度完全替代。
+
+\subsection{记忆增强神经网络与小样本匹配}
+
+神经图灵机和记忆增强神经网络将可读写存储引入神经计算过程\cite{graves2014ntm,santoro2016man}。Matching Networks 和 Prototypical Networks 说明了在支持集较小、类别持续变化的情形下，基于匹配与原型的预测可以比从头训练分类器更适合\cite{vinyals2016matching,snell2017prototypical}。\method{} 借鉴的是“集合中的多个入口可以形成来源原型”这一思想，而不是把来源 ID 作为分类标签。每个来源的原始问法和确认问法形成一个可更新的支持集；但系统仍保留词项读头和来源地址，因为纯原型相似度无法保证用户熟悉的专有名词、文件名或错误纠正路径被保留。
+
+\subsection{长程 Agent 记忆}
+
+MemGPT 将语言模型与分层存储、上下文分页和操作系统式的记忆管理联系起来\cite{packer2023memgpt}；Generative Agents 通过记忆流、反思和检索构造可持续的社会模拟行为\cite{park2023generative}. 近期的长期记忆评测进一步把跨会话事实、时间变化、用户偏好和多轮历史纳入测试，而不是只测单轮问答\cite{wu2024longmemeval}. 这些研究共同说明：长期记忆不是单一向量库，而是写入、压缩、召回、冲突处理和时间更新的组合系统。
+
+\method{} 的当前阶段不试图复现完整的认知架构，也不把多次大模型调用改名为独立认知模块。它只实现其中一个可以独立测量的“来源定位层”，把主体模型、记忆存储和控制边界分开。这个边界既限制了短期成果的宣传范围，也为之后把规范记忆、经验记忆和项目记忆接入同一 Harness 提供了稳定接口。
+
+\subsection{选择性预测与长尾保护}
+
+当不同候选的错误代价不同，排序器不应只优化平均准确率。Learning to Defer 研究把“交给另一个专家或拒绝处理”视作显式决策，并将行动代价纳入目标\cite{mozannar2020defer}。长尾学习中的 logit adjustment 也表明，类别频率偏斜会使模型偏向高频类别\cite{menon2021logit}. 本文将这类思想转化为两个工程对照：一是学习在新旧来源冲突时是否应保留旧入口；二是通过结构性的保位约束，避免学习排序把只有一个问法的来源全部挤出前四。它们不是安全保证，而是把平均命中与冷门保留的冲突显式化。
+
+\section{理论框架：主体思维、外部记忆与控制边界}
+
+\subsection{功能分工而非上下文堆叠}
+
+本文采用一种工程化的功能分工假设：主体大模型适合执行任务理解、规划、推理、工具调用和结果解释；外部模块适合保存可检索的经历、规范和来源；控制模块适合执行项目作用域、撤销、弃用、权限和输出格式等外部约束。这个假设不是关于人脑的生物学等价主张，而是一个可实现的系统分解。
+
+令主体模型在一次任务中的工作上下文为 $x_t$，外部记忆返回的证据集合为 $E_t=C_k(q_t,p_t)$，控制条件为 $g_t$，则主体模型的输入可写为
+\begin{equation}
+ y_t=\mathrm{Agent}(x_t, E_t, g_t;\theta_A).
+ \label{eq:agent}
+\end{equation}
+关键点在于 $E_t$ 是一个有来源的候选集合，而不是 $\mathcal M_p$ 的全文复制。若把整个外部库直接拼接到 $x_t$，则上下文长度、注意力竞争和缓存失效都会随库增长；若只返回不带来源的摘要，则主体模型难以核对、引用或撤销。\method{} 选择中间状态：召回少量入口，保留 provenance，把是否打开原件交给主体模型或用户。
+
+\subsection{记忆作为寻址能力}
+
+在长程任务中，记住每一条经历的全部细节并不是唯一目标。更低成本的能力是形成一个可唤起的入口：当当前问题与过去情境相关时，系统能够告诉 Agent “曾经有一份来源与此相关，位置在这里，过去的教导是这些”。因此，本文把记忆质量分解为：
+\begin{equation}
+ Q_{memory}=Q_{address}\times Q_{evidence}\times Q_{scope}\times Q_{maintenance},
+ \label{eq:quality}
+\end{equation}
+其中 $Q_{address}$ 表示来源是否被正确召回，$Q_{evidence}$ 表示返回的信息能否支持核对，$Q_{scope}$ 表示是否处于正确项目或权限范围，$Q_{maintenance}$ 表示条目是否可撤销、弃用和更新。这个乘法形式不是统计定律，而是提醒系统设计者：某一项为零时，其他项再高也不能构成可靠的持续记忆。
+
+\section{系统架构}
+
+\subsection{总体结构}
+
+\method{} 由四个层次组成：数据层、表示层、读头层和控制层。数据层使用 SQLite 保存项目、来源、问法和反馈；表示层对问法进行本地语义编码并构造词项特征；读头层在同一候选特征上提供固定融合、学习排序和保护约束；控制层决定项目隔离、条目可见性以及反馈是否撤销。各层之间通过结构化记录交互，不依赖在线大模型。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/retrieval.png}
+  \caption{查询、双路召回和排序流程。排序器不接收原件正文、会话标题或真值标签，只接收当前查询与来源问法形成的特征。}
+  \label{fig:retrieval}
+\end{figure}
+
+项目隔离的逻辑条件是：
+\begin{equation}
+ m_i\in\mathcal M(q)\iff p_i=p(q)\land \sigma_i=\mathrm{visible}\land \ell_i=\ell(q),
+ \label{eq:scope}
+\end{equation}
+其中 $p(q)$ 是当前项目，$\ell(q)$ 是当前编码语言。实际系统可以在不同项目中保存同一来源，但一次检索只对满足作用域条件的条目建立索引。这种隔离是数据层约束，不依赖主体模型在提示词中“记住不要跨项目使用”。
+
+\subsection{数据表与 provenance}
+
+核心来源表至少包含：项目名、唯一标识、会话标题、原件位置、原始问法、隐藏状态和创建顺序；反馈表包含来源标识、用户问法、标签和时间顺序；可选摘录表保存用户主动提供的教导。系统在候选输出中返回以下字段：
+\begin{equation}
+ o_i=(\mathrm{rank},\mathrm{uid},s_i,r_i,n_i,a_i,|K_i^+|,\hat{k}_i),
+ \label{eq:output}
+\end{equation}
+其中 $\hat{k}_i$ 是与当前查询最接近的问法，用于帮助用户判断“为什么找到它”。该字段是相似度解释，不是因果解释，也不代表原件内容已经被验证。
+
+\section{记忆表示与多问法归并}
+
+\subsection{语义表示}
+
+系统使用本地量化 ONNX 编码器，英文采用 E5-small-v2，中文采用 BGE-small-zh-v1.5；编码器参数在当前实验中冻结。给定问法 $k$，编码器输出归一化向量 $e(k)\in\R^d$，满足 $\norm{e(k)}_2\approx1$。对来源 $i$ 的问法集合 $K_i$，定义语义质心为
+\begin{equation}
+ c_i^{sem}=\frac{\sum_{k\in K_i}e(k)}{\norm{\sum_{k\in K_i}e(k)}_2},
+ \qquad
+ s_{sem}(q,i)=e(q)^\top c_i^{sem}.
+ \label{eq:semantic}
+\end{equation}
+质心的作用不是把所有问法压成一个不可逆摘要，而是给来源提供一个低成本的整体方向；系统仍保留每条问法的向量，以便计算来源内部的一致性、最近问法和键数特征。
+
+\subsection{词项表示}
+
+对清洗后的问法 $k$ 生成归一化词项与相邻二元组集合 $T(k)$。设项目库的逆文档频率为 $\mathrm{idf}(t)$，则单问法词项向量可写为
+\begin{equation}
+ v(k)_t=\mathrm{tf}(t,k)\cdot\mathrm{idf}(t),
+ \qquad
+ s_{lex}(q,i)=\max_{k\in K_i}\cos(v(q),v(k)),
+ \label{eq:lexical}
+\end{equation}
+或者在来源级别使用词项质心。词项读头保留了专有名词、文件名、命令参数以及用户在纠错时反复使用的固定短语；它与语义读头的错误模式不同，因此不能简单地视为冗余。
+
+\subsection{等权融合基线}
+
+固定基线使用语义与词项两路分数的等权融合：
+\begin{equation}
+ s_{eq}(q,i)=\frac{1}{2}\,\widetilde{s}_{sem}(q,i)+\frac{1}{2}\,\widetilde{s}_{lex}(q,i),
+ \label{eq:equal}
+\end{equation}
+其中波浪号表示在当前项目的候选集合内进行可复核的归一化。该基线是默认模式，因为它不需要训练反馈，也容易解释。它不是“最佳模型”的宣称，而是后续学习读头必须超过的稳定参照。
+
+\section{多阶段召回与可训练读头}
+
+\subsection{特征向量}
+
+给定查询 $q$ 和来源 $i$，系统构造特征向量
+\begin{equation}
+ z(q,i)=\bigl[s_{sem},s_{lex},s_{sem}^{max},s_{lex}^{max},
+ s_{sem}^{mean},s_{lex}^{mean},|K_i|,\delta_i,\rho_i,\eta_i\bigr],
+ \label{eq:features}
+\end{equation}
+其中 $\delta_i$ 描述原始问法与新增问法之间的分差，$\rho_i$ 表示来源内部一致性，$\eta_i$ 表示是否存在可见的确认问法或保护入口。实现中还提供原始首选、更新首选、候选数量和历史反馈等特征，但不输入来源正文、标题和目标标签。
+
+\subsection{轻量学习排序}
+
+轻量读头采用线性或低容量的可训练函数：
+\begin{equation}
+ s_\theta(q,i)=w^\top z(q,i)+b.
+ \label{eq:linear}
+\end{equation}
+训练数据来自增量情景：先为每个来源保留一个原始问法，再按固定协议写入若干确认问法，最后用新会话查询测试来源定位。训练、开发和评测的来源与查询严格分离；同一问法不同时出现在支持集和测试集。该设计把“用户逐步教会系统”作为真实的变化轴，而不是把所有问法一次性放进索引后再随机切分。
+
+\subsection{多候选神经读头}
+
+为验证更复杂的网络是否值得引入，系统还实现了置换不变的多候选神经读头。对来源中每个问法的特征 $u_{ij}$ 先做共享变换，再通过均值和总和聚合：
+\begin{equation}
+ h_{ij}=\phi(W_1u_{ij}+b_1),\quad
+ H_i=\left[\frac{1}{|K_i|}\sum_jh_{ij},h_{i0},\sum_jh_{ij}\right],
+ \quad s_\theta(q,i)=g_\theta(H_i).
+ \label{eq:deep}
+\end{equation}
+这里的聚合对问法顺序不敏感，同时保留原始问法 $h_{i0}$。网络规模被限制在数千至数万参数量级，便于在本地复核和重新训练。它的作用是作为可辨识的对照，不应因为使用了“神经”一词就预先假定一定优于线性排序。
+
+\subsection{保位约束}
+
+学习排序容易偏向拥有多个确认问法的来源。设等权基线前四中出现的单键来源集合为 $P(q)$，学习排序结果为 $L(q)$，则保位策略可以写成一个受约束的选择问题：
+\begin{equation}
+ \max_{C:|C|=k}\sum_{i\in C}s_\theta(q,i)
+ \quad\text{s.t.}\quad P(q)\cap C\supseteq P(q)\cap L(q)\cap U(q),
+ \label{eq:pin}
+\end{equation}
+其中 $U(q)$ 表示原本只有一个可见问法的来源。实现上的 \texttt{pin\_affine} 不是神经网络学会了长尾公平，而是在展示阶段加入结构约束。因此论文将它标记为工程对照，而不是学习能力。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/lifecycle.png}
+  \caption{记忆条目的生命周期。正向绑定是可撤销的来源入口维护，不把“无用”或“不相关”自动当成负例训练。}
+  \label{fig:lifecycle}
+\end{figure}
+
+\section{反馈、维护与安全边界}
+
+\subsection{可撤销的反馈状态}
+
+用户可对一个候选问法--来源绑定给出“有用”“不相关”“无用”或“已弃用”等状态。设绑定状态为 $b_{ij}\in\{0,1\}$，来源状态为 $\sigma_i\in\{\mathrm{visible},\mathrm{deprecated},\mathrm{deleted}\}$，则一次反馈转移为
+\begin{equation}
+ (b_{ij},\sigma_i)\xrightarrow{\mathrm{feedback}}
+ (b'_{ij},\sigma'_i),
+ \label{eq:feedback}
+\end{equation}
+其中“有用”可使问法加入 $K_i^+$，“撤销”可以移除这条正向绑定，“已弃用”使来源在索引中不可见，“恢复”重新允许其参与索引，而“永久删除”删除来源和关联记录。当前实现不把“不相关”或“无用”直接编码成负例，原因是用户拒绝候选可能表示问法不完整、来源已过期、当时任务作用域不同或系统展示了错误的候选，不足以区分负样本类型。
+
+\subsection{控制边界}
+
+系统遵循四条边界：
+\begin{enumerate}
+  \item 记忆模块只返回候选和证据，不自动把候选拼接到主体模型的系统提示词中。
+  \item 项目隔离、弃用和删除在数据层执行，不能由模型自由覆盖。
+  \item 来源标题和原件位置始终与候选一起返回，避免把排序分数当成答案。
+  \item 记忆库使用 SQLite 明文保存，适合个人本地研究，不等同于多用户权限系统；不应录入密码、密钥或其他高敏感凭据。
+\end{enumerate}
+
+这些边界也是当前系统的限制。它不能自动判断经验是否适用于全新项目，不能保证来源仍然正确，不能替代规范检查，也不能让零业务知识用户在专业领域中无需验证地完成任务。它解决的是“寻找过去资料入口”的一部分，而不是完整的业务闭环。
+
+\section{实验性证据与架构含义}
+
+本节只报告已经封存的结果，并把实验当作架构选择的证据，而不是把它包装成通用记忆的证明。完整协议、数据摘要、权重和复核脚本见仓库中的 `PROTOCOL.md`、`RESULTS.md`、`verify.py` 及各子模块协议。
+
+\subsection{共同实验条件}
+
+语义编码器冻结，词项统计只使用当时可见的库；原件正文、来源标题和目标标签不输入读头。每个来源先随机保留一个原始问法，再最多写入四个确认问法。三个固定种子为 1823、2593 和 3329。主比较使用 MultiWOZ 2.1 validation 与 RiSAWOZ dev 的同域新会话，三次种子先逐题平均，再按库等权汇总。这里的“首位命中”和“前四命中”仅表示来源定位，不表示回答正确。
+
+\subsection{主比较}
+
+\begin{table}[H]
+\centering
+\caption{D 组主比较：同域新会话中的来源定位结果（百分比）。}
+\label{tab:main}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+读取方式 & 首位 & 前四 & 单键首位 & 单键前四\\
+\midrule
+仅初始问法 & 12.53 & 28.91 & 24.42 & 50.57\\
+普通词项 BM25 & 20.17 & 42.43 & 9.94 & 25.67\\
+语义＋词项等权 & 27.87 & 57.29 & 16.56 & 37.99\\
+等权＋固定数量修正 & 34.01 & 64.39 & 2.74 & 10.52\\
+轻量学习排序 & \textbf{34.67} & \textbf{65.53} & 6.05 & 23.86\\
+多候选神经排序 & 33.12 & 64.96 & 1.94 & 14.05\\
+来源均衡神经网络 & 32.20 & 63.48 & 3.18 & 21.78\\
+稀疏保护网络 & 29.71 & 60.25 & \textbf{20.45} & \textbf{39.93}\\
+轻量排序＋保位 & 30.32 & 60.87 & 16.56 & 37.99\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+主比较显示出三个重要事实。第一，轻量学习排序在平均整体指标上最高，但它不是无代价提升：单键来源的首位命中从等权基线的 $16.56\%$ 降至 $6.05\%$。第二，多候选神经排序没有稳定超过线性读头，说明增加网络深度并不能替代好的特征和正确的训练情景。第三，稀疏保护网络把单键来源的首位命中提高到 $20.45\%$，但整体首位和前四均低于轻量排序，说明长尾保护与整体收益存在真实的选择关系。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/results.png}
+  \caption{主比较的可视化。深色柱为首位命中，浅色柱为前四命中；右侧文字强调整体收益与冷门保护并不等价。}
+  \label{fig:results}
+\end{figure}
+
+\subsection{跨任务与压力测试}
+
+在三组外测数据上，二选一仲裁模型将回退率从 $4.02\%$ 降至 $2.60\%$，但首位命中从 $46.86\%$ 降至 $45.96\%$；这说明“更少破坏旧答案”并不等于“更高的总体定位能力”。多候选排序在 MultiWOZ 与 RiSAWOZ 外测上达到首位 $32.35\%$、前四 $63.30\%$，轻量排序为 $33.21\%$、$63.79\%$，差距不足以支持把神经读头设为默认。
+
+在 20\% 错挂压力测试中，等权、轻量、轻量＋保位和稀疏保护网络的首位/前四分别为 $24.92/53.12$、$31.05/60.50$、$27.27/56.36$ 和 $27.17/55.91$。这表明学习读头在错误正向绑定存在时仍可能保留部分收益，但也不能据此推出鲁棒性已经解决。更重要的是，错挂的根本问题并不是排序器单独能够解决的：系统需要来源适用范围、时间有效性和用户反馈质量等额外信号。
+
+\subsection{证据支持的架构决策}
+
+实验对下一步产品化和研究的支持关系如下：
+\begin{enumerate}
+  \item 由于等权语义＋词项已经提供稳定基线，默认模式应保持无训练、可解释和不依赖冷启动反馈。
+  \item 由于轻量排序在积累反馈后提高整体命中，可以把它作为项目级可选读头，而不是全局强制替换。
+  \item 由于稀疏保护网络改善单键来源但牺牲整体指标，应将“冷门保护”设计成显式策略或约束，而不隐藏在一个不可解释的分数中。
+  \item 由于复杂神经读头没有稳定领先，暂时不应投入更大模型训练；下一阶段更有价值的是收集适用范围、时间状态、任务阶段和拒答标签。
+  \item 由于所有指标都是来源定位指标，系统仍需要与主体 Agent 结合，测试候选是否真正减少了打开错误资料、重复解释和任务回退。
+\end{enumerate}
+
+\section{讨论：从原型到可用 Agent 记忆层}
+
+\subsection{当前原型真正解决了什么}
+
+\method{} 解决的是一个经常被长上下文问题掩盖的中间层：如何把跨会话经历变成一个可维护的来源索引，并在当前问题出现时给出有限候选。它具有三个实际价值。第一，它把经验的保存对象从“让模型记住整段对话”改成“保存来源、问法和教导的组合”，从而减小上下文注入成本。第二，它把用户的纠错转化为可撤销的检索信号，下一次相似问法可以直接唤起过去的入口。第三，它保留会话标题和原件位置，使用户可以人工复核并对错误来源进行维护，而不是面对一个没有出处的摘要。
+
+\subsection{它还没有解决什么}
+
+它还没有解决经验卡如何自动归纳、如何判断经验适用范围、如何在规范与经验冲突时拒绝使用、如何跨项目迁移、如何识别来源过期，以及如何让主体模型在没有业务知识时完成真正可靠的专业开发。尤其不能把“检索到某个来源”解释为“经验已经被正确理解”。因此，将本系统接入 Agent 时，推荐使用三阶段协议：先查询并展示候选；再由主体模型或用户决定是否打开原件；最后将执行结果和验证证据写回为新的反馈或经验候选。
+
+\subsection{缓存与上下文的关系}
+
+外部记忆定位器并不能自动保证模型上下文缓存命中率。每次动态注入不同的候选可能改变后缀，降低缓存复用；但把全库长期固定在上下文中又会造成注意力竞争和内容陈旧。更合理的工程路径是把稳定的系统规则、项目不变约束和工具定义保持在缓存友好的前缀，将查询结果放在短小、结构化、带来源的后缀中，并对候选采用确定性排序和版本化。缓存优化属于宿主 Agent 的上下文编排问题，不能仅靠记忆读头解决；\method{} 的作用是把动态部分控制在有限的 $k$ 个来源入口内。
+
+\subsection{为什么不直接让一个大模型决定所有记忆}
+
+大模型可以辅助抽取摘要、生成候选标签和解释冲突，但若把写入、召回、弃用、项目边界和授权全部交给一个自由生成模块，就很难复核错误是来自记忆内容、检索排序还是模型解释。本文采用的原则是：可通过数据库约束、确定性代码和轻量模型实现的部分，不用提示词伪装成认知能力；需要语义理解的部分才使用可训练读头或主体模型。该原则也使系统可以在没有在线 API 的情况下运行，并允许逐层替换模块。
+
+\section{局限性}
+
+本文存在以下局限：
+\begin{enumerate}
+  \item 评测测量的是来源定位，不是主体 Agent 完成复杂任务的最终成功率；不能直接外推到代码开发、医学、法律或其他高风险领域。
+  \item 数据集主要来自意图分类、文档问答和多轮任务语料；它们不能完全模拟真实用户的项目记忆、规范冲突和错误反馈。
+  \item 语义编码器被冻结，当前结果不说明联合训练编码器、读头和主体 Agent 一定无效或有效。
+  \item 三个随机种子、同域新会话和固定前四展示预算不足以估计所有长尾情形；单键指标的分母较小，需继续扩大独立评测。
+  \item 当前数据库是个人本地 SQLite，项目隔离不是多用户安全权限；缺少加密、审计、访问控制和敏感信息检测。
+  \item 系统没有自动判断来源时效性、适用条件和因果正确性；“有用”反馈也不等同于任务最终成功。
+\end{enumerate}
+
+\section{后续研究方向}
+
+后续工作应优先沿着能显著改变 Agent 使用体验的方向推进，而不是继续堆叠更复杂的排序网络。
+
+\subsection{可训练的记忆写入器}
+
+下一阶段可以把会话流映射为候选记忆事件：$x_{1:T}\rightarrow e_j$，输出事件类型、作用域、触发条件、来源位置和置信度。人工设置应尽量退化为验证接口，训练目标可以同时包含来源指针损失、作用域分类损失、重复合并损失和可撤销一致性损失。关键不是生成漂亮的经验卡，而是避免把一次性闲聊、未验证猜测或项目特例误写成通用经验。
+
+\subsection{适用范围与拒答读头}
+
+当前排序器总会返回候选，即使库中没有真正适合的来源。应增加显式的 abstain 选项：
+\begin{equation}
+ \hat{y}=\arg\max_{i\in\mathcal M_p\cup\{\bot\}}s(q,i),
+ \qquad s(q,\bot)=\tau(q),
+ \label{eq:abstain}
+\end{equation}
+其中 $\bot$ 表示“没有足够证据”。训练数据需要包含相似但不适用、来源过期、项目越界和规范冲突等拒答样本。没有拒答的记忆系统会把“相似”误当成“可用”。
+
+\subsection{规范记忆与经验记忆分离}
+
+规范不应与普通经验共享同一排序目标。可以将记忆分成至少四类：项目状态、规范约束、可迁移经验和历史来源。规范层应具备优先级、冲突检测和执行前检查；经验层可以使用相似度召回；项目状态层则需要时间序列与版本管理。四类记忆在存储上可以共享基础设施，但在召回策略和输出协议上应保持区分。
+
+\subsection{真实 Harness 级评测}
+
+最终指标应从“来源命中”扩展为 Agent 任务链指标：错误资料打开率、重复解释次数、用户纠正次数、工具调用回退率、任务完成时间、规范违规率以及上下文 token 成本。每次记忆注入都要记录候选、主体模型是否采用、最终验证结果和用户反馈，以便估计“召回到使用”的转化率。只有当来源定位带来这些下游收益时，记忆模块才具有产品级价值。
+
+\subsection{小模型是否值得训练}
+
+当前证据不支持立即训练一个更大的独立模型。更合理的判据是：当真实项目中积累了足够多的带作用域、带结果反馈、带拒答标签的轨迹，并且轻量读头在多个独立领域稳定受限时，再训练一个小型检索决策模型。训练目标应是排序、拒答和作用域判断的联合目标，而不是让小模型生成经验文本。小模型的价值来自稳定的决策边界、低延迟和可审计，不来自“模型数量更多”。
+
+\section{结论}
+
+本文给出了一个可运行的持续记忆子系统：\method{} 把跨会话记忆实现为带 provenance 的外部来源定位层，使用 SQLite 保存项目隔离的来源，使用语义和词项双路读头形成候选，并通过轻量学习排序、神经对照和保位约束研究增量教导带来的排序变化。它的核心架构主张是：主体大模型负责思维与调度，外部模块负责记忆与联想入口，控制层负责作用域和撤销；三者不应被混成一个不断增长的上下文。
+
+封存结果显示，轻量排序在主比较上优于固定等权基线，但会挤压只有一次教导的冷门来源；稀疏保护网络改善了冷门来源，却没有在整体指标上领先；复杂网络并没有自动带来更强的持续记忆。因此当前最稳妥的产品形态不是自动把“记忆”灌入 Agent，而是提供一个可解释、可撤销、可回溯的“去哪查”层，并在有足够真实反馈后逐步学习排序、拒答和作用域判断。
+
+\method{} 目前应被称为外部持续记忆检索研究原型，而不是通用 Agent 长期记忆的最终答案。它的价值在于提供了一个可以直接运行、复核、扩展和接入 Harness 的骨架；下一步真正值得投入的，是把来源定位连接到任务结果，把经验写入与适用范围判断训练出来，并在真实长程工作流中验证它是否减少了错误记忆、重复劳动和上下文负担。
+
+\begin{thebibliography}{99}
+\bibitem{lewis2020rag} Lewis, P. et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. In: \emph{NeurIPS}, 2020.
+\bibitem{karpukhin2020dpr} Karpukhin, V. et al. Dense Passage Retrieval for Open-Domain Question Answering. In: \emph{EMNLP}, 2020.
+\bibitem{guu2020realm} Guu, K. et al. REALM: Retrieval-Augmented Language Model Pre-Training. In: \emph{ICML}, 2020.
+\bibitem{borgeaud2022retro} Borgeaud, S. et al. Improving Language Models by Retrieving from Trillions of Tokens. In: \emph{ICML}, 2022.
+\bibitem{graves2014ntm} Graves, A., Wayne, G., Danihelka, I. Neural Turing Machines. arXiv:1410.5401, 2014.
+\bibitem{santoro2016man} Santoro, A. et al. Meta-Learning with Memory-Augmented Neural Networks. In: \emph{ICML}, 2016.
+\bibitem{vinyals2016matching} Vinyals, O. et al. Matching Networks for One Shot Learning. In: \emph{NeurIPS}, 2016.
+\bibitem{snell2017prototypical} Snell, J., Swersky, K., Zemel, R. Prototypical Networks for Few-shot Learning. In: \emph{NeurIPS}, 2017.
+\bibitem{packer2023memgpt} Packer, C. et al. MemGPT: Towards LLMs as Operating Systems. arXiv:2310.08560, 2023.
+\bibitem{park2023generative} Park, J. S. et al. Generative Agents: Interactive Simulacra of Human Behavior. In: \emph{UIST}, 2023.
+\bibitem{wu2024longmemeval} Wu, Y. et al. LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory. arXiv preprint, 2024.
+\bibitem{mozannar2020defer} Mozannar, H., Sontag, D. Consistent Estimators for Learning to Defer to an Expert. In: \emph{ICML}, 2020.
+\bibitem{menon2021logit} Menon, A. K. et al. Long-tail Learning via Logit Adjustment. In: \emph{ICLR}, 2021.
+\bibitem{zaheer2017deepsets} Zaheer, M. et al. Deep Sets. In: \emph{NeurIPS}, 2017.
+\bibitem{ni2022e5} Wang, L. et al. Text Embeddings by Weakly-Supervised Contrastive Pre-training. arXiv:2212.03533, 2022.
+\bibitem{xiao2023cpack} Xiao, S. et al. C-Pack: Packaged Resources To Advance General Chinese Embedding. arXiv:2309.07597, 2023.
+\bibitem{nogueira2019bert} Nogueira, R., Cho, K. Passage Re-ranking with BERT. arXiv:1901.04085, 2019.
+\end{thebibliography}
+
+\end{document}
